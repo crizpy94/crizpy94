@@ -9,13 +9,21 @@
             border: 1px solid #ccc;
             padding: 10px;
             margin-bottom: 10px;
+            transition: opacity 0.5s ease;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #D32F2F; /* Darker red for accessibility */
             color: white;
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover, .btn-delete:focus {
+            background-color: #B71C1C;
+        }
+        .fade-out {
+            opacity: 0;
         }
     </style>
 </head>
@@ -27,9 +35,11 @@
                 <h2>{{ property.title }}</h2>
                 <p>Price: ${{ property.price }}</p>
                 <button
+                    type="button"
                     class="btn-delete"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
+                    data-title="{{ property.title }}"
                 >
                     X
                 </button>
@@ -38,5 +48,32 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            const propertyList = document.querySelector('.property-list');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const title = this.dataset.title || 'this item';
+                    if (confirm('Are you sure you want to delete ' + title + '?')) {
+                        const card = this.closest('.property-card');
+                        card.classList.add('fade-out');
+
+                        // Simulation of deletion (optimistic UI)
+                        setTimeout(() => {
+                            card.remove();
+                            // Check if list is empty
+                            if (document.querySelectorAll('.property-card').length === 0) {
+                                propertyList.innerHTML = '<p>No properties found.</p>';
+                            }
+                        }, 500); // Match transition duration
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
