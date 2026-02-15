@@ -1,0 +1,3 @@
+## 2025-02-14 - Optimistic Deletion & Color Contrast
+**Learning:** The app implements destructive actions (property deletion) purely client-side ("optimistic UI") without backend persistence or confirmation. This creates a risk of accidental data loss (even if simulated) and confuses users who expect persistence. Also, standard `red` (#FF0000) buttons failed WCAG AA contrast against white text.
+**Action:** Always verify contrast ratios for brand colors, especially "alert" colors. For client-side only actions, always add a confirmation step to prevent accidental triggers and clarify the transient nature of the action.
