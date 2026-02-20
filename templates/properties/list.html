@@ -11,11 +11,18 @@
             margin-bottom: 10px;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #D32F2F;
             color: white;
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover,
+        .btn-delete:focus {
+            background-color: #B71C1C;
+            outline: 2px solid #B71C1C;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -27,6 +34,7 @@
                 <h2>{{ property.title }}</h2>
                 <p>Price: ${{ property.price }}</p>
                 <button
+                    type="button"
                     class="btn-delete"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
@@ -38,5 +46,23 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    if (confirm('Are you sure you want to delete this property? (This is a simulation, data will not be deleted from server)')) {
+                        const card = button.closest('.property-card');
+                        if (card) {
+                            card.remove();
+                            // TODO: Implement backend persistence once delete endpoint is available.
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
