@@ -27,7 +27,9 @@
                 <h2>{{ property.title }}</h2>
                 <p>Price: ${{ property.price }}</p>
                 <button
+                    type="button"
                     class="btn-delete"
+                    data-title="{{ property.title }}"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
                 >
@@ -38,5 +40,29 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const propertyList = document.querySelector('.property-list');
+
+            propertyList.addEventListener('click', (e) => {
+                const button = e.target.closest('.btn-delete');
+                if (button) {
+                    e.preventDefault();
+                    const title = button.getAttribute('data-title');
+
+                    if (window.confirm(`Are you sure you want to delete "${title}"? (Simulation: data will not be persisted)`)) {
+                        const card = button.closest('.property-card');
+                        card.remove();
+
+                        if (propertyList.querySelectorAll('.property-card').length === 0) {
+                            const emptyMessage = document.createElement('p');
+                            emptyMessage.textContent = 'No properties found.';
+                            propertyList.appendChild(emptyMessage);
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>
