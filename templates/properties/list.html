@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Property List</title>
     <style>
-        .property-card {
-            border: 1px solid #ccc;
-            padding: 10px;
-            margin-bottom: 10px;
-        }
         .btn-delete {
             background-color: red;
             color: white;
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover, .btn-delete:focus {
+            background-color: #B71C1C;
+        }
+        .property-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            transition: opacity 0.5s ease-out;
+            opacity: 1;
+        }
+        .fade-out {
+            opacity: 0;
         }
     </style>
 </head>
@@ -38,5 +47,32 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (confirm('Are you sure you want to delete this property? This is a simulation and no data will be permanently deleted.')) {
+                        const card = button.closest('.property-card');
+                        if (card) {
+                            card.classList.add('fade-out');
+
+                            setTimeout(() => {
+                                card.remove();
+
+                                if (document.querySelectorAll('.property-card').length === 0) {
+                                    const listContainer = document.querySelector('.property-list');
+                                    const emptyMessage = document.createElement('p');
+                                    emptyMessage.textContent = 'No properties found.';
+                                    listContainer.appendChild(emptyMessage);
+                                }
+                            }, 500);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
