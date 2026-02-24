@@ -9,6 +9,10 @@
             border: 1px solid #ccc;
             padding: 10px;
             margin-bottom: 10px;
+            transition: opacity 0.5s ease-out;
+        }
+        .property-card.fade-out {
+            opacity: 0;
         }
         .btn-delete {
             background-color: red;
@@ -16,6 +20,13 @@
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover,
+        .btn-delete:focus {
+            background-color: #B71C1C;
+            outline: 2px solid #000;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -28,8 +39,11 @@
                 <p>Price: ${{ property.price }}</p>
                 <button
                     class="btn-delete"
+                    type="button"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
+                    data-title="{{ property.title }}"
+                    onclick="handleDelete(this)"
                 >
                     X
                 </button>
@@ -38,5 +52,17 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+    <script>
+        function handleDelete(button) {
+            const title = button.getAttribute('data-title');
+            if (confirm(`Are you sure you want to delete "${title}"? (Simulation: No data will be deleted)`)) {
+                const card = button.closest('.property-card');
+                card.classList.add('fade-out');
+                setTimeout(() => {
+                    card.remove();
+                }, 500);
+            }
+        }
+    </script>
 </body>
 </html>
