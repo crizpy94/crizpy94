@@ -9,6 +9,10 @@
             border: 1px solid #ccc;
             padding: 10px;
             margin-bottom: 10px;
+            transition: opacity 0.5s ease-out;
+        }
+        .property-card.fade-out {
+            opacity: 0;
         }
         .btn-delete {
             background-color: red;
@@ -16,6 +20,10 @@
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+        }
+        .btn-delete:hover,
+        .btn-delete:focus {
+            background-color: #B71C1C;
         }
     </style>
 </head>
@@ -27,9 +35,11 @@
                 <h2>{{ property.title }}</h2>
                 <p>Price: ${{ property.price }}</p>
                 <button
+                    type="button"
                     class="btn-delete"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
+                    data-title="{{ property.title }}"
                 >
                     X
                 </button>
@@ -38,5 +48,27 @@
             <p>No properties found.</p>
         {% endfor %}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const title = this.getAttribute('data-title');
+
+                    if (window.confirm(`Are you sure you want to delete "${title}"? (Simulation)`)) {
+                        const card = this.closest('.property-card');
+                        if (card) {
+                            card.classList.add('fade-out');
+                            setTimeout(() => {
+                                card.remove();
+                            }, 500); // Wait for transition to finish
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
