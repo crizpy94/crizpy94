@@ -1,0 +1,3 @@
+## 2024-05-18 - [Empty State and Contrast Accessibility]
+**Learning:** When making micro-UX improvements in environments where custom CSS and fake JS logic are restricted, re-using existing UI components (like '.property-card') for empty states provides excellent visual consistency. Additionally, always ensure destructive buttons meet WCAG contrast guidelines (e.g., using '#B71C1C' instead of standard 'red').
+**Action:** When implementing empty states, wrap them in the standard list-item styling classes rather than plain text. Avoid adding 'simulated' JS actions that don't match backend behavior.
