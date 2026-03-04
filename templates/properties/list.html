@@ -27,6 +27,7 @@
                 <h2>{{ property.title }}</h2>
                 <p>Price: ${{ property.price }}</p>
                 <button
+                    type="button"
                     class="btn-delete"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
@@ -35,7 +36,10 @@
                 </button>
             </div>
         {% empty %}
-            <p>No properties found.</p>
+            <div class="property-card" style="text-align: center; color: #666; padding: 2rem 1rem;">
+                <h2>No properties found</h2>
+                <p>Check back later for new listings or contact our agents.</p>
+            </div>
         {% endfor %}
     </div>
 </body>
