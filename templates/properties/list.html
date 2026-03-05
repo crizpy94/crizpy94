@@ -11,7 +11,7 @@
             margin-bottom: 10px;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #B71C1C;
             color: white;
             border: none;
             padding: 5px 10px;
@@ -35,7 +35,10 @@
                 </button>
             </div>
         {% empty %}
-            <p>No properties found.</p>
+            <div class="property-card">
+                <h2>No properties found</h2>
+                <p>Check back later for new listings.</p>
+            </div>
         {% endfor %}
     </div>
 </body>
