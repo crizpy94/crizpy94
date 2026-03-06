@@ -1,0 +1,45 @@
+<<<<<<< SEARCH
+        .btn-delete {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+=======
+        .btn-delete {
+            background-color: #B71C1C;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+                <button
+                    class="btn-delete"
+                    aria-label="Delete {{ property.title }}"
+                    title="Delete {{ property.title }}"
+                >
+                    X
+                </button>
+            </div>
+        {% empty %}
+            <p>No properties found.</p>
+        {% endfor %}
+=======
+                <button
+                    type="button"
+                    class="btn-delete"
+                    aria-label="Delete {{ property.title }}"
+                    title="Delete {{ property.title }}"
+                >
+                    X
+                </button>
+            </div>
+        {% empty %}
+            <div class="property-card">
+                <p>No properties found.</p>
+            </div>
+        {% endfor %}
+>>>>>>> REPLACE
