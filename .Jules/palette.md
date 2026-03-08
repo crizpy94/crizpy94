@@ -1,0 +1,3 @@
+## 2024-05-24 - [UX Empty State Consistency and Contrast]
+**Learning:** Empty states should reuse existing UI wrapper classes (like `.property-card`) instead of plain text to maintain visual consistency. Also, standard pure 'red' for destructive buttons fails WCAG contrast on white backgrounds.
+**Action:** Wrap empty state messages in matching UI containers and use darker shades like `#B71C1C` for destructive interactive elements on light backgrounds.
