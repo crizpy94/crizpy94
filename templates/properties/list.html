@@ -11,7 +11,7 @@
             margin-bottom: 10px;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #B71C1C;
             color: white;
             border: none;
             padding: 5px 10px;
@@ -28,6 +28,7 @@
                 <p>Price: ${{ property.price }}</p>
                 <button
                     class="btn-delete"
+                    type="button"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
                 >
@@ -35,7 +36,7 @@
                 </button>
             </div>
         {% empty %}
-            <p>No properties found.</p>
+            <div class="property-card"><p>No properties found.</p></div>
         {% endfor %}
     </div>
 </body>
