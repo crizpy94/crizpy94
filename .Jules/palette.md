@@ -1,0 +1,3 @@
+## 2025-02-26 - Better Empty States & Contrast
+**Learning:** For empty states (e.g., empty lists), reusing existing UI wrapper classes (like `.property-card`) instead of plain text maintains visual consistency without violating rules against new custom CSS. Also, destructive buttons using pure red (`red`) fail WCAG AA contrast standards; using a darker shade like `#B71C1C` improves accessibility.
+**Action:** Always wrap empty state messages in existing component containers to match the surrounding layout, and prefer `#B71C1C` over pure red for interactive destructive buttons to ensure color contrast.
