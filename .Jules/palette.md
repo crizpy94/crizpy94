@@ -1,0 +1,3 @@
+## 2024-05-24 - Empty State Visual Consistency and Destructive Button Contrast
+**Learning:** Pure red (`red` / `#FF0000`) buttons fail WCAG AA contrast standards against white text. Furthermore, displaying plain text for an empty state creates a jarring visual discontinuity when users are accustomed to card-based list layouts.
+**Action:** Use a darker red shade (e.g., `#B71C1C`) for destructive actions to ensure accessibility. Always reuse existing UI wrapper classes (like `.property-card`) to wrap empty state messaging to maintain visual rhythm.
