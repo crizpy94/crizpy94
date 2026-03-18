@@ -1,0 +1,3 @@
+## 2026-03-18 - Improve destructive action contrast and empty state consistency
+**Learning:** Pure red `#FF0000` against white text on buttons often fails WCAG AA contrast ratios, making it harder to read for users with vision impairments. Additionally, unstructured text in empty states can feel visually disjointed from the rest of a list or grid UI.
+**Action:** Use darker shades for destructive actions (e.g., `#B71C1C`) to ensure sufficient contrast with white text. Always wrap empty state messages in the same visual container classes (like `.property-card`) as the list items to maintain layout consistency.
