@@ -1,0 +1,3 @@
+## 2024-05-24 - Empty State Consistency & Accessible Destructive Buttons
+**Learning:** For empty states (e.g., empty lists), reusing existing UI wrapper classes (like `.property-card`) instead of plain text maintains visual consistency without violating rules against new custom CSS. Destructive buttons should use a darker shade (e.g., `#B71C1C` instead of pure red) to meet WCAG AA contrast standards against white backgrounds and for interactive states.
+**Action:** When implementing empty states, wrap the content in the same container class used for populated items. When styling destructive buttons, always use `#B71C1C` instead of `red` for better accessibility contrast.
