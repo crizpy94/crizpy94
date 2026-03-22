@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Destructive Actions and Consistent Empty States
+**Learning:** Destructive actions (like "Delete") using pure red (`#FF0000` or `red`) often fail WCAG AA contrast standards against white backgrounds and lack clarity in interactive states. Additionally, empty states lacking the standard container styling (e.g., using plain text instead of `.property-card`) break visual consistency and make the UI feel disjointed.
+**Action:** When implementing destructive buttons, use a darker shade (e.g., `#B71C1C`) to meet WCAG AA contrast standards and ensure they have `type="button"` to prevent unwanted form submissions. For empty states, reuse existing UI wrapper classes (like `.property-card`) to maintain visual consistency without adding new custom CSS.
