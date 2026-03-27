@@ -1,0 +1,3 @@
+## 2024-03-27 - Empty State Visual Consistency and Button Contrast
+**Learning:** Reusing existing UI wrappers (like `.property-card`) for empty states helps maintain visual consistency across the application without violating constraints against adding custom CSS. The original red (`red`) color for destructive buttons failed WCAG AA contrast standards for white text, requiring an update to a darker shade.
+**Action:** When creating or modifying empty states (e.g., when no list items are available), reuse existing component wrapper classes for the empty message instead of raw text. Use `#B71C1C` instead of `red` for destructive buttons to ensure sufficient text-to-background contrast.
