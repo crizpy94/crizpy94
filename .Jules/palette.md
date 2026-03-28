@@ -1,0 +1,3 @@
+## 2024-05-24 - Empty States and Contrast Constraints
+**Learning:** For empty states (e.g., empty lists), plain text can feel disconnected. Reusing existing UI wrapper classes (like `.property-card`) helps maintain visual consistency without violating rules against adding new custom CSS. Destructive buttons using pure `red` fail WCAG AA contrast standards; using `#B71C1C` provides a sufficient contrast ratio against white backgrounds while still indicating danger.
+**Action:** When designing empty states, look for existing wrapper classes to provide visual structure instead of relying on plain text or introducing new CSS. For destructive actions, use `#B71C1C` instead of `red` to ensure accessibility compliance.
