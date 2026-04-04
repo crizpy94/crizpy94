@@ -1,0 +1,3 @@
+## 2024-04-04 - Accessible Destructive Buttons and Empty States
+**Learning:** Pure red buttons fail WCAG AA contrast standards against white backgrounds, and floating plain text for empty states breaks the visual rhythm of the list view.
+**Action:** Use a darker shade of red (e.g., `#B71C1C`) for destructive buttons to ensure accessibility, add distinct `:hover` and `:focus-visible` states, and wrap empty states in existing UI wrapper classes (like `.property-card`) to maintain visual consistency.
