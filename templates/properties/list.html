@@ -11,11 +11,17 @@
             margin-bottom: 10px;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #B71C1C;
             color: white;
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+        }
+        .btn-delete:hover,
+        .btn-delete:focus-visible {
+            background-color: #7F0000;
+            outline: 2px solid #B71C1C;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -35,7 +41,9 @@
                 </button>
             </div>
         {% empty %}
-            <p>No properties found.</p>
+            <div class="property-card">
+                <p>No properties found.</p>
+            </div>
         {% endfor %}
     </div>
 </body>
