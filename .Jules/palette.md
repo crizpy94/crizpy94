@@ -1,0 +1,3 @@
+## 2024-10-24 - Improve Destructive Button Accessibility
+**Learning:** Pure red for destructive buttons lacks sufficient contrast and can be harsh; interactive elements also require clear `:hover` and `:focus` states to ensure keyboard accessibility.
+**Action:** Use darker shades (e.g., `#B71C1C`) for destructive actions and always implement `:hover` and `:focus-visible` styles for better usability.
