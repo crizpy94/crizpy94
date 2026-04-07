@@ -11,11 +11,19 @@
             margin-bottom: 10px;
         }
         .btn-delete {
-            background-color: red;
+            background-color: #B71C1C;
             color: white;
             border: none;
             padding: 5px 10px;
             cursor: pointer;
+            outline: none;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #D32F2F;
+        }
+        .btn-delete:focus-visible {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #B71C1C;
         }
     </style>
 </head>
