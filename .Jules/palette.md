@@ -1,0 +1,3 @@
+## 2024-05-20 - Destructive Button Contrast & Interactive States
+**Learning:** Pure red often fails WCAG AA contrast standards against white text/backgrounds. Furthermore, interactive elements require clear visual feedback for keyboard users and mouse interactions.
+**Action:** Use a darker red (e.g., #B71C1C) for destructive actions to ensure contrast, and always implement `:hover` and `:focus-visible` states for better accessibility and interaction feedback.
