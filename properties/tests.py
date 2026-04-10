@@ -12,3 +12,9 @@ class PropertyListTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'aria-label="Delete Test Property"')
         self.assertContains(response, 'title="Delete Test Property"')
+
+    def test_property_list_keyboard_accessibility(self):
+        response = self.client.get(reverse('property_list'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '.btn-delete:focus-visible {')
+        self.assertContains(response, 'outline: 2px solid black;')
