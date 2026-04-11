@@ -1,0 +1,3 @@
+## 2024-04-11 - Custom Interactive States for Accessibility
+**Learning:** The codebase uses plain HTML/CSS without a utility framework, which means interactive states like `:hover` and `:focus-visible` aren't automatically provided. Relying solely on `cursor: pointer` is insufficient for keyboard users and those with visual impairments.
+**Action:** Always manually define `:hover` and `:focus-visible` with appropriate `outline-offset` for custom buttons to ensure full accessibility and visual feedback.
