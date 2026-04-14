@@ -1,0 +1,3 @@
+## 2024-05-24 - Plain CSS Interactive States
+**Learning:** This app uses plain HTML/CSS instead of a utility class framework, meaning all custom elements require manual definition of interactive accessibility states like `:hover` and `:focus-visible`.
+**Action:** Always manually define `:hover` states for interactivity and `:focus-visible` with `outline-offset` for keyboard navigation on any newly created or modified custom elements in this design system.
