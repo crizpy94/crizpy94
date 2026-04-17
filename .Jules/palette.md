@@ -1,0 +1,3 @@
+## 2024-05-20 - Manual Focus States for Accessibility
+**Learning:** In projects using plain HTML/CSS without a utility class framework, interactive states such as `:focus-visible` are often omitted, negatively impacting keyboard accessibility.
+**Action:** Always explicitly define `:hover` and `:focus-visible` (with `outline-offset`) for custom interactive elements to ensure clear visible focus indicators for screen readers and keyboard users.
