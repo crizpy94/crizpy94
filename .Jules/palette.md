@@ -1,0 +1,3 @@
+## 2026-04-18 - Manual Focus States for Custom Elements
+**Learning:** This application relies on plain HTML/CSS instead of utility frameworks like Tailwind, making it easy to forget keyboard navigation support (focus states). Custom interactive elements like icon-only buttons often lack focus visibility and hover states by default.
+**Action:** Always ensure interactive elements have manually defined `:hover` and `:focus-visible` with `outline-offset` CSS rules to guarantee keyboard accessibility and smooth interaction.
