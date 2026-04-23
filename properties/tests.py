@@ -1,10 +1,14 @@
-from django.test import TestCase, Client
+from django.test import TestCase
 from django.urls import reverse
 from .models import Property
 
+class PropertyModelTest(TestCase):
+    def test_property_str(self):
+        property = Property(title="Test Property", price=100.00, description="Test Desc")
+        self.assertEqual(str(property), "Test Property")
+
 class PropertyListTest(TestCase):
     def setUp(self):
-        self.client = Client()
         self.property = Property.objects.create(title="Test Property", price=100.00, description="Test Desc")
 
     def test_property_list_accessibility(self):
