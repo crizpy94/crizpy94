@@ -1,0 +1,3 @@
+## 2024-10-24 - [Missing Interactive States on Custom Elements]
+**Learning:** Custom elements in this codebase lack default interactive states (`:hover`, `:focus-visible`) because plain HTML/CSS is used without a utility framework, leading to poor keyboard accessibility.
+**Action:** Always manually define `:hover` and `:focus-visible` (with `outline-offset`) for custom interactive elements to ensure full keyboard navigation support.
