@@ -1,0 +1,3 @@
+## 2025-05-18 - Missing interactive states in custom HTML/CSS
+**Learning:** When this app doesn't use a utility framework like Tailwind, custom interactive elements (like the `.btn-delete` button) often lack crucial visual feedback for hover and keyboard focus (`:focus-visible`). This makes the UI feel unresponsive and creates accessibility issues for keyboard users.
+**Action:** Always check for and add `:hover` and `:focus-visible` (with appropriate `outline` or `outline-offset`) pseudo-classes when encountering custom button styles in the templates.
