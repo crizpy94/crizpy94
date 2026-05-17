@@ -1,0 +1,3 @@
+## 2024-05-17 - Safe Delete Confirmations
+**Learning:** Destructive actions without confirmation dialogs are a poor user experience. Using native `confirm` dialogs with `escapejs` for dynamic content in Django templates is an effective and secure way to prevent accidental deletions.
+**Action:** Always add confirmation dialogs to delete buttons, especially when they immediately trigger a destructive action.
