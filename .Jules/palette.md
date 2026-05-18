@@ -1,0 +1,3 @@
+## 2026-05-18 - Safe Dynamic Interpolation in UX Handlers
+**Learning:** When interpolating dynamic data into inline JavaScript handlers (e.g., onclick="confirm('...')"), raw template variables can break JS syntax and create XSS vulnerabilities if they contain quotes.
+**Action:** Always use the `escapejs` filter when injecting Django template variables into JavaScript string literals to ensure robust and safe UX interactions.
