@@ -1,0 +1,3 @@
+## 2025-02-23 - XSS Prevention in Inline JavaScript
+**Learning:** When interpolating Django template variables directly into inline JavaScript event handlers (such as `onclick` confirmations), unescaped variables can cause syntax errors or introduce Cross-Site Scripting (XSS) vulnerabilities.
+**Action:** Always apply the `escapejs` filter (e.g., `{{ variable|escapejs }}`) when inserting dynamic text into JavaScript strings within Django templates.
