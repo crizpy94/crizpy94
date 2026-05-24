@@ -1,0 +1,3 @@
+## 2024-05-24 - Add native confirmation dialog for destructive actions
+**Learning:** Destructive actions without confirmation are a major UX and accessibility issue, easily solved by a native browser confirm dialog. The use of escapejs is necessary when injecting django template variables into JS strings to avoid XSS and syntax errors.
+**Action:** Always add `onclick="return confirm('...');"` to delete buttons or links that lack a custom modal confirmation.
