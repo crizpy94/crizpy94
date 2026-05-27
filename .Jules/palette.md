@@ -1,0 +1,3 @@
+## 2024-05-27 - Preventing destructive actions and handling confirmation via Playwright
+**Learning:** Adding native JS `confirm()` dialogue ensures destructive acts are validated, enhancing safety UX. However, this impacts testability. Playwright hangs on uncaught `confirm` dialogues. I needed to explicitly handle this via `page.on("dialog", lambda dialog: dialog.dismiss())` or it stalls test suites.
+**Action:** Always intercept native dialogues in end-to-end tests when adding user confirmation features. Ensure any template variable passed to inline JS is sanitized using Django's `escapejs` filter to prevent XSS.
