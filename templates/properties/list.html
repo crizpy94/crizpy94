@@ -30,6 +30,7 @@
                     class="btn-delete"
                     aria-label="Delete {{ property.title }}"
                     title="Delete {{ property.title }}"
+                    onclick="return confirm('Are you sure you want to delete \'{{ property.title|escapejs }}\'?');"
                 >
                     X
                 </button>
