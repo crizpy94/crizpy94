@@ -1,0 +1,3 @@
+## 2024-10-24 - Native Confirm Dialog Accessibility
+**Learning:** For users with motor control issues who may accidentally click elements, native `confirm()` dialogs are an effective way to intercept destructive actions because they are inherently screen-reader accessible and handle focus trapping automatically without complex custom modal code.
+**Action:** Use native browser confirmation dialogs for destructive actions in simple views to provide an immediate, accessible safety net against accidental clicks.
