@@ -12,3 +12,4 @@ class PropertyListTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'aria-label="Delete Test Property"')
         self.assertContains(response, 'title="Delete Test Property"')
+        self.assertContains(response, 'onclick="return confirm(\'Are you sure you want to delete Test Property?\');"')
