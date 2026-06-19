@@ -1,0 +1,3 @@
+## 2026-06-19 - Added Native Confirmation Dialog for Destructive Actions
+**Learning:** Native `confirm()` dialogs are an easy, accessible, and low-footprint way to prevent accidental destructive actions (like deletions) without requiring complex state management or new UI components, ensuring screen readers and keyboard users get immediate, focus-trapping warnings before irreversible actions.
+**Action:** Use native browser dialogs (via `onclick="return confirm(...)";`) for immediate feedback on simple delete buttons when custom modal components are unavailable or too complex to introduce within a 50-line scope limit.
